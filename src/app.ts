@@ -116,14 +116,14 @@ export class App implements AppInterface {
     public maxChannelNameLength: number;
 
     /**
-     * @type {string|number}
+     * @type {number}
      */
-    public maxEventChannelsAtOnce: string|number;
+    public maxEventChannelsAtOnce: number;
 
     /**
-     * @type {string|number}
+     * @type {number}
      */
-    public maxEventNameLength: string|number;
+    public maxEventNameLength: number;
 
     /**
      * @type {string|number}

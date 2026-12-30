@@ -1,11 +1,9 @@
 import { Server } from './../src/server';
 import { Utils } from './utils';
 
-jest.retryTimes(parseInt(process.env.RETRY_TIMES || '1'));
-
 describe('private channel test', () => {
     beforeEach(() => {
-        jest.resetModules();
+        vi.resetModules();
 
         return Utils.waitForPortsToFreeUp();
     });
@@ -14,7 +12,7 @@ describe('private channel test', () => {
         return Utils.flushServers();
     });
 
-    test('connects to private channel', done => {
+    test('connects to private channel', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let client = Utils.newClientForPrivateChannel();
             let backend = Utils.newBackend();
@@ -37,9 +35,9 @@ describe('private channel test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('cannot connect to private channel with wrong authentication', done => {
+    test('cannot connect to private channel with wrong authentication', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let client = Utils.newClientForPrivateChannel({
                 authorizer: (channel, options) => ({
@@ -67,9 +65,9 @@ describe('private channel test', () => {
                 client.subscribe(channelName);
             });
         });
-    });
+    }));
 
-    test('connects and disconnects to private channel and does not leak memory', done => {
+    test('connects and disconnects to private channel and does not leak memory', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let client = Utils.newClientForPrivateChannel();
             let backend = Utils.newBackend();
@@ -111,9 +109,9 @@ describe('private channel test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('sudden close connection in private channel and does not leak memory', done => {
+    test('sudden close connection in private channel and does not leak memory', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let client = Utils.newClientForPrivateChannel();
             let backend = Utils.newBackend();
@@ -142,9 +140,9 @@ describe('private channel test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('cached private channels work', done => {
+    test('cached private channels work', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let client1 = Utils.newClientForPrivateChannel();
             let backend = Utils.newBackend();
@@ -183,9 +181,9 @@ describe('private channel test', () => {
                 });
             });
         });
-    });
+    }));
 
-    Utils.shouldRun(Utils.appManagerIs('array'))('user authentication works if conn immediately joins a private channel', (done) => {
+    Utils.shouldRun(Utils.appManagerIs('array'))('user authentication works if conn immediately joins a private channel', () => new Promise<void>((done) => {
         Utils.newServer({ 'appManager.array.apps.0.enableUserAuthentication': true, 'userAuthenticationTimeout': 5_000 }, (server: Server) => {
             let client = Utils.newClientForPrivateChannel();
             let channelName = `private-${Utils.randomChannelName()}`;
@@ -202,5 +200,5 @@ describe('private channel test', () => {
                 });
             });
         });
-    });
+    }));
 });

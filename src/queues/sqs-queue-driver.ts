@@ -1,13 +1,12 @@
 import async from 'async';
 import { Consumer } from 'sqs-consumer';
-import { createHash } from 'crypto';
+import { createHash, randomUUID } from 'crypto';
 import { Job } from '../job';
 import { JobData } from '../webhook-sender';
 import { Log } from '../log';
 import { QueueInterface } from './queue-interface';
 import { Server } from '../server';
 import { SQS } from 'aws-sdk';
-import { v4 as uuidv4 } from 'uuid';
 
 export class SqsQueueDriver implements QueueInterface {
     /**
@@ -60,7 +59,7 @@ export class SqsQueueDriver implements QueueInterface {
             let handleMessage = ({ Body }: { Body: string; }) => {
                 return new Promise<void>(resolve => {
                     callback(
-                        new Job(uuidv4(), JSON.parse(Body)),
+                        new Job(randomUUID(), JSON.parse(Body)),
                         () => {
                             if (this.server.options.debug) {
                                 Log.successTitle('✅ SQS message processed.');

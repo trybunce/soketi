@@ -27,16 +27,14 @@ updates:
     groups:
       typescript:
         patterns:
-          - "@babel/*"
           - "@types/*"
-          - "eslint"
+          - "oxlint"
           - typescript
           - "@typescript*"
           - "ts*"
           - "*ts"
-          - "jest"
-          - "jest*"
-          - "*jest"
+          - "vitest"
+          - "@vitest/*"
         exclude-patterns:
           - "@types/pusher*"
       dev-utils:
@@ -58,7 +56,6 @@ updates:
           - "colors"
           - "dot*"
           - "query-string"
-          - "uuid"
       ws:
         patterns:
           - "uWebSockets.js"

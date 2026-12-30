@@ -2,7 +2,7 @@ import async from 'async';
 import { Log } from '../src/log';
 import { PusherApiMessage } from '../src/message';
 import { Server } from './../src/server';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'crypto';
 
 const bodyParser = require('body-parser');
 const express = require('express');
@@ -38,9 +38,9 @@ export class Utils {
 
     static newServer(options = {}, callback): any {
         options = {
-            'cluster.prefix': uuidv4(),
-            'adapter.redis.prefix': uuidv4(),
-            'adapter.nats.prefix': uuidv4(),
+            'cluster.prefix': randomUUID(),
+            'adapter.redis.prefix': randomUUID(),
+            'adapter.nats.prefix': randomUUID(),
             'appManager.array.apps.0.maxBackendEventsPerSecond': 200,
             'appManager.array.apps.0.maxClientEventsPerSecond': 200,
             'appManager.array.apps.0.maxReadRequestsPerSecond': 200,
@@ -304,7 +304,7 @@ export class Utils {
         return `channel-${Math.floor(Math.random() * 10000000)}`;
     }
 
-    static shouldRun(condition): jest.It {
+    static shouldRun(condition): typeof it {
         return condition ? it : it.skip;
     }
 }

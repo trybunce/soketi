@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "oxc"],
+  "env": {
+    "browser": true,
+    "vitest": true,
+    "node": true
+  },
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "eslint/no-unused-vars": "off",
+    "eslint/prefer-const": "off",
+    "typescript/ban-ts-comment": "off",
+    "typescript/explicit-module-boundary-types": "off",
+    "typescript/no-empty-object-type": "off",
+    "typescript/no-explicit-any": "off",
+    "typescript/no-require-imports": "off",
+    "typescript/no-unsafe-function-type": "off",
+    "typescript/no-var-requires": "off",
+    "typescript/no-wrapper-object-types": "off"
+  }
+}

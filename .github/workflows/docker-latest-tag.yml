@@ -24,7 +24,9 @@ jobs:
     strategy:
       matrix:
         node:
-          - '16'
+          - '22'
+          - '24'
+          - '26'
 
     name: Tag Latest Alpine (node:${{ matrix.node }})
 
@@ -64,13 +66,12 @@ jobs:
           build-args: |
             VERSION=${{ matrix.node }}
           cache-from: |
-            type=gha,scope=alpine
+            type=gha,scope=alpine-${{ matrix.node }}
           cache-to: |
-            type=gha,scope=alpine
+            type=gha,scope=alpine-${{ matrix.node }}
           platforms: |
             linux/amd64
             linux/arm64
-            linux/arm/v7
 
   # Distroless build.
   distroless:
@@ -81,7 +82,9 @@ jobs:
     strategy:
       matrix:
         node:
-          - '16'
+          - '22'
+          - '24'
+          - '26'
 
     name: Tag Latest Distroless (node:${{ matrix.node }})
 
@@ -122,9 +125,9 @@ jobs:
           build-args: |
             VERSION=${{ matrix.node }}
           cache-from: |
-            type=gha,scope=distroless
+            type=gha,scope=distroless-${{ matrix.node }}
           cache-to: |
-            type=gha,scope=distroless
+            type=gha,scope=distroless-${{ matrix.node }}
           platforms: |
             linux/amd64
             linux/arm64
@@ -138,7 +141,9 @@ jobs:
     strategy:
       matrix:
         node:
-          - '16'
+          - '22'
+          - '24'
+          - '26'
 
     name: Tag Latest Debian (node:${{ matrix.node }})
 
@@ -179,10 +184,9 @@ jobs:
           build-args: |
             VERSION=${{ matrix.node }}
           cache-from: |
-            type=gha,scope=debian
+            type=gha,scope=debian-${{ matrix.node }}
           cache-to: |
-            type=gha,scope=debian
+            type=gha,scope=debian-${{ matrix.node }}
           platforms: |
             linux/amd64
             linux/arm64
-            linux/arm/v7

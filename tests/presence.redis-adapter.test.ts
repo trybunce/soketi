@@ -1,11 +1,9 @@
 import { Server } from './../src/server';
 import { Utils } from './utils';
 
-jest.retryTimes(parseInt(process.env.RETRY_TIMES || '1'));
-
 describe('presence channel test for redis adapter', () => {
     beforeEach(() => {
-        jest.resetModules();
+        vi.resetModules();
 
         return Utils.waitForPortsToFreeUp();
     });
@@ -14,7 +12,7 @@ describe('presence channel test for redis adapter', () => {
         return Utils.flushServers();
     });
 
-    Utils.shouldRun(Utils.adapterIs('redis'))('handles joins and leaves for redis adapter', done => {
+    Utils.shouldRun(Utils.adapterIs('redis'))('handles joins and leaves for redis adapter', () => new Promise<void>(done => {
         Utils.newServer({ port: 6001 }, (server1: Server) => {
             Utils.newClonedServer(server1, { port: 6002 }, (server2: Server) => {
                 let john = {
@@ -75,5 +73,5 @@ describe('presence channel test for redis adapter', () => {
                 });
             });
         });
-    });
+    }));
 });

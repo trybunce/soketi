@@ -1,11 +1,9 @@
 import { Server } from './../src/server';
 import { Utils } from './utils';
 
-jest.retryTimes(parseInt(process.env.RETRY_TIMES || '1'));
-
 describe('presence channel test for nats adapter', () => {
     beforeEach(() => {
-        jest.resetModules();
+        vi.resetModules();
 
         return Utils.waitForPortsToFreeUp();
     });
@@ -14,7 +12,7 @@ describe('presence channel test for nats adapter', () => {
         return Utils.flushServers();
     });
 
-    Utils.shouldRun(Utils.adapterIs('nats'))('handles joins and leaves for nats adapter', done => {
+    Utils.shouldRun(Utils.adapterIs('nats'))('handles joins and leaves for nats adapter', () => new Promise<void>(done => {
         Utils.newServer({ port: 6001 }, (server1: Server) => {
             Utils.newClonedServer(server1, { port: 6002 }, (server2: Server) => {
                 let john = {
@@ -77,5 +75,5 @@ describe('presence channel test for nats adapter', () => {
                 });
             });
         });
-    });
+    }));
 });

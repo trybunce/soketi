@@ -1,11 +1,9 @@
 import { Server } from './../src/server';
 import { Utils } from './utils';
 
-jest.retryTimes(parseInt(process.env.RETRY_TIMES || '1'));
-
 describe('ws test', () => {
     beforeEach(() => {
-        jest.resetModules();
+        vi.resetModules();
 
         return Utils.waitForPortsToFreeUp();
     });
@@ -14,7 +12,7 @@ describe('ws test', () => {
         return Utils.flushServers();
     });
 
-    Utils.shouldRun(Utils.appManagerIs('array'))('client events', done => {
+    Utils.shouldRun(Utils.appManagerIs('array'))('client events', () => new Promise<void>(done => {
         Utils.newServer({ 'appManager.array.apps.0.enableClientMessages': true }, (server: Server) => {
             let client1 = Utils.newClientForPrivateChannel();
             let client2;
@@ -47,9 +45,9 @@ describe('ws test', () => {
                 });
             });
         });
-    });
+    }));
 
-    Utils.shouldRun(Utils.appManagerIs('array') && !Utils.adapterIs('nats'))('client events for presence channels', done => {
+    Utils.shouldRun(Utils.appManagerIs('array') && !Utils.adapterIs('nats'))('client events for presence channels', () => new Promise<void>(done => {
         Utils.newServer({ 'appManager.array.apps.0.enableClientMessages': true }, (server: Server) => {
             let user1 = {
                 user_id: 1,
@@ -71,7 +69,7 @@ describe('ws test', () => {
             let channelName = `presence-${Utils.randomChannelName()}`;
 
             client1.connection.bind('connected', () => {
-                let client2 = Utils.newClientForPresenceUser(user2);
+                let client2;
 
                 let channel = client1.subscribe(channelName);
 
@@ -84,6 +82,9 @@ describe('ws test', () => {
                 });
 
                 channel.bind('pusher:subscription_succeeded', () => {
+                    // Create client2 here, so its 'connected' listener is bound before it can connect.
+                    client2 = Utils.newClientForPresenceUser(user2);
+
                     client2.connection.bind('connected', () => {
                         let channel = client2.subscribe(channelName);
 
@@ -94,9 +95,9 @@ describe('ws test', () => {
                 });
             });
         });
-    }, 60_000);
+    }), 60_000);
 
-    Utils.shouldRun(Utils.appManagerIs('array'))('client events dont get emitted when client messaging is disabled', done => {
+    Utils.shouldRun(Utils.appManagerIs('array'))('client events dont get emitted when client messaging is disabled', () => new Promise<void>(done => {
         Utils.newServer({ 'appManager.array.apps.0.enableClientMessages': false }, (server: Server) => {
             let client1 = Utils.newClientForPrivateChannel();
             let channelName = `private-${Utils.randomChannelName()}`;
@@ -132,9 +133,9 @@ describe('ws test', () => {
                 });
             });
         });
-    });
+    }));
 
-    Utils.shouldRun(Utils.appManagerIs('array'))('client events dont get emitted when event name is big', done => {
+    Utils.shouldRun(Utils.appManagerIs('array'))('client events dont get emitted when event name is big', () => new Promise<void>(done => {
         Utils.newServer({ 'appManager.array.apps.0.enableClientMessages': true, 'eventLimits.maxNameLength': 25 }, (server: Server) => {
             let client1 = Utils.newClientForPrivateChannel();
             let channelName = `private-${Utils.randomChannelName()}`;
@@ -171,9 +172,9 @@ describe('ws test', () => {
                 });
             });
         });
-    });
+    }));
 
-    Utils.shouldRun(Utils.appManagerIs('array'))('client events dont get emitted when event payload is big', done => {
+    Utils.shouldRun(Utils.appManagerIs('array'))('client events dont get emitted when event payload is big', () => new Promise<void>(done => {
         Utils.newServer({ 'appManager.array.apps.0.enableClientMessages': true, 'eventLimits.maxPayloadInKb': 1/1024/1024 }, (server: Server) => {
             let client1 = Utils.newClientForPrivateChannel();
             let channelName = `private-${Utils.randomChannelName()}`;
@@ -209,9 +210,9 @@ describe('ws test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('cannot connect using invalid app key', done => {
+    test('cannot connect using invalid app key', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let client = Utils.newClient({}, 6001, 'invalid-key', false);
 
@@ -223,9 +224,9 @@ describe('ws test', () => {
                 }
             });
         });
-    });
+    }));
 
-    Utils.shouldRun(Utils.appManagerIs('array'))('throw over quota error if reached connection limit', done => {
+    Utils.shouldRun(Utils.appManagerIs('array'))('throw over quota error if reached connection limit', () => new Promise<void>(done => {
         Utils.newServer({ 'appManager.array.apps.0.maxConnections': 1 }, (server: Server) => {
             let client1 = Utils.newClient({}, 6001, 'app-key', false);
 
@@ -242,9 +243,9 @@ describe('ws test', () => {
                 });
             });
         });
-    });
+    }));
 
-    Utils.shouldRun(Utils.appManagerIs('array'))('throw invalid app error if app is deactivated', done => {
+    Utils.shouldRun(Utils.appManagerIs('array'))('throw invalid app error if app is deactivated', () => new Promise<void>(done => {
         Utils.newServer({ 'appManager.array.apps.0.enabled': false }, (server: Server) => {
             let client = Utils.newClient();
 
@@ -256,9 +257,9 @@ describe('ws test', () => {
                 }
             });
         });
-    });
+    }));
 
-    test('should check for channelLimits.maxNameLength', done => {
+    test('should check for channelLimits.maxNameLength', () => new Promise<void>(done => {
         Utils.newServer({ 'channelLimits.maxNameLength': 25 }, (server: Server) => {
             let client = Utils.newClient();
 
@@ -278,9 +279,9 @@ describe('ws test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('should check for presence.maxMemberSizeInKb', done => {
+    test('should check for presence.maxMemberSizeInKb', () => new Promise<void>(done => {
         Utils.newServer({ 'presence.maxMemberSizeInKb': 1/1024/1024 }, (server: Server) => {
             let user = {
                 user_id: 1,
@@ -307,9 +308,9 @@ describe('ws test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('should check for presence.maxMembersPerChannel', done => {
+    test('should check for presence.maxMembersPerChannel', () => new Promise<void>(done => {
         Utils.newServer({ 'presence.maxMembersPerChannel': 1 }, (server: Server) => {
             let user1 = {
                 user_id: 1,
@@ -350,9 +351,9 @@ describe('ws test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('adapter getSockets works', done => {
+    test('adapter getSockets works', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let client1 = Utils.newClient();
 
@@ -373,9 +374,9 @@ describe('ws test', () => {
                 })
             });
         });
-    });
+    }));
 
-    test('adapter getChannelSockets works', done => {
+    test('adapter getChannelSockets works', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let client1 = Utils.newClient();
             let channelName = Utils.randomChannelName();
@@ -418,9 +419,9 @@ describe('ws test', () => {
                 });
             });
         });
-    });
+    }));
 
-    Utils.shouldRun(Utils.appManagerIs('array'))('signin after connection', done => {
+    Utils.shouldRun(Utils.appManagerIs('array'))('signin after connection', () => new Promise<void>(done => {
         Utils.newServer({ 'appManager.array.apps.0.enableUserAuthentication': true, 'userAuthenticationTimeout': 5_000 }, (server: Server) => {
             let client = Utils.newClientForPrivateChannel({}, 6001, 'app-key', { id: 1 });
 
@@ -438,9 +439,9 @@ describe('ws test', () => {
                 client.signin();
             });
         });
-    });
+    }));
 
-    Utils.shouldRun(Utils.appManagerIs('array'))('not calling signin after connection throws right error code', done => {
+    Utils.shouldRun(Utils.appManagerIs('array'))('not calling signin after connection throws right error code', () => new Promise<void>(done => {
         Utils.newServer({ 'appManager.array.apps.0.enableUserAuthentication': true, 'userAuthenticationTimeout': 5_000 }, (server: Server) => {
             let client = Utils.newClientForPrivateChannel({}, 6001, 'app-key', { id: 1 });
 
@@ -454,9 +455,9 @@ describe('ws test', () => {
                 });
             });
         });
-    });
+    }));
 
-    Utils.shouldRun(Utils.appManagerIs('array'))('not having user id throws an error', done => {
+    Utils.shouldRun(Utils.appManagerIs('array'))('not having user id throws an error', () => new Promise<void>(done => {
         Utils.newServer({ 'appManager.array.apps.0.enableUserAuthentication': true, 'userAuthenticationTimeout': 5_000 }, (server: Server) => {
             let client = Utils.newClientForPrivateChannel({}, 6001, 'app-key', { name: 'John' });
 
@@ -470,9 +471,9 @@ describe('ws test', () => {
                 });
             });
         });
-    });
+    }));
 
-    Utils.shouldRun(Utils.appManagerIs('array'))('sending wrong user data token throws error', done => {
+    Utils.shouldRun(Utils.appManagerIs('array'))('sending wrong user data token throws error', () => new Promise<void>(done => {
         Utils.newServer({ 'appManager.array.apps.0.enableUserAuthentication': true, 'userAuthenticationTimeout': 5_000 }, (server: Server) => {
             let client = Utils.newClientForPrivateChannel({
                 userAuthentication: {
@@ -495,5 +496,5 @@ describe('ws test', () => {
                 });
             });
         });
-    });
+    }));
 });

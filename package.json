@@ -18,6 +18,9 @@
   ],
   "author": "Alex Renoki",
   "license": "AGPL-3.0",
+  "engines": {
+    "node": "^22 || ^24 || ^26"
+  },
   "jshintConfig": {
     "esversion": 9
   },
@@ -45,44 +48,32 @@
     "query-string": "^7.1.0",
     "rate-limiter-flexible": "^2.3.8",
     "sqs-consumer": "^5.7.0",
-    "uuid": "^13",
-    "uWebSockets.js": "github:uNetworking/uWebSockets.js#v20.56.0",
+    "uWebSockets.js": "github:uNetworking/uWebSockets.js#v20.72.0",
     "yargs": "^17.5.1"
   },
   "devDependencies": {
-    "@babel/plugin-proposal-decorators": "^7.18.10",
-    "@babel/plugin-proposal-export-namespace-from": "^7.16.7",
-    "@babel/plugin-proposal-function-sent": "^7.18.6",
-    "@babel/plugin-proposal-numeric-separator": "^7.16.7",
-    "@babel/plugin-proposal-throw-expressions": "^7.16.7",
-    "@babel/plugin-transform-object-assign": "^7.16.7",
-    "@babel/preset-env": "^7.18.2",
     "@types/bull": "^3.15.9",
     "@types/express": "^4.17.13",
-    "@types/jest": "^28.1.6",
     "@types/node": "^22",
     "@types/pusher-js": "^5.1.0",
-    "@typescript-eslint/eslint-plugin": "^5.33.1",
-    "@typescript-eslint/parser": "^5.33.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "body-parser": "^1.20.0",
-    "eslint": "^8.6.0",
     "express": "^4.18.1",
-    "jest": "^26.6.3",
-    "jest-circus": "^26.6.3",
+    "oxlint": "^1.100.0",
     "pusher-js": "^7.1.1-beta",
     "tcp-port-used": "^1.0.2",
-    "ts-jest": "^26.5.6",
     "tslib": "^2.3.1",
-    "typescript": "^4.5.4"
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   },
   "scripts": {
     "build": "tsc",
     "build:watch": "npm run build -- -W",
-    "lint": "eslint --ext .js,.ts ./src",
+    "lint": "oxlint src",
     "prepublish": "npm run build",
-    "test": "jest --detectOpenHandles --forceExit --silent",
-    "test:local": "jest --detectOpenHandles --forceExit --verbose",
-    "test:watch": "npm test -- --watch"
+    "test": "vitest run --silent",
+    "test:local": "vitest run",
+    "test:watch": "vitest"
   },
   "bin": {
     "soketi": "bin/server.js",

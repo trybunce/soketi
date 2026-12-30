@@ -18,7 +18,7 @@ jobs:
 
       matrix:
         node:
-          - 16.x
+          - 26.x
         adapter:
           - local
           - redis
@@ -57,12 +57,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4.1.0
 
-      - uses: actions/setup-node@v3.8.1
+      - uses: actions/setup-node@v7
         name: Installing Node.js v${{ matrix.node }}
         with:
           node-version: ${{ matrix.node }}
 
-      - uses: actions/cache@v3.3.2
+      - uses: actions/cache@v5
         name: Cache npm dependencies
         with:
           path: node_modules
@@ -83,7 +83,7 @@ jobs:
           extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, yaml
           coverage: pcov
 
-      - uses: actions/cache@v3.3.2
+      - uses: actions/cache@v5
         name: Cache Composer dependencies
         with:
           path: ~/.composer/cache/files
@@ -137,8 +137,8 @@ jobs:
       - name: Setup Localstack
         if: "matrix.queue_driver == 'sqs'"
         run: |
-          docker-compose up -d localstack
-          docker-compose run initialize_sqs
+          docker compose up -d localstack
+          docker compose run initialize_sqs
 
       - name: Setup NATS
         if: "matrix.adapter == 'nats'"
