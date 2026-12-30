@@ -441,7 +441,7 @@ export class HttpHandler {
 
             let requestSizeInMb = Utils.dataToMegabytes(rawBody);
 
-            if (requestSizeInMb > this.server.options.httpApi.requestLimitInMb) {
+            if (requestSizeInMb > Number(this.server.options.httpApi.requestLimitInMb)) {
                 return this.entityTooLargeResponse(res, 'The payload size is too big.');
             }
 

@@ -14,7 +14,7 @@ import { QueueInterface } from "./queues/queue-interface";
 import { RateLimiter } from "./rate-limiters/rate-limiter";
 import { RateLimiterInterface } from "./rate-limiters/rate-limiter-interface";
 import { uWebSocketMessage } from "./message";
-import { v4 as uuidv4 } from "uuid";
+import { randomUUID } from "crypto";
 import { WebhookSender } from "./webhook-sender";
 import { WebSocket } from "uWebSockets.js";
 import { WsHandler } from "./ws-handler";
@@ -182,7 +182,7 @@ export class Server {
             },
         },
         instance: {
-            process_id: process.pid || uuidv4(),
+            process_id: process.pid || randomUUID(),
         },
         metrics: {
             enabled: false,

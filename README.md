@@ -48,6 +48,8 @@ Soketi is capable to hold thousands of active connections with high traffic on l
 
 Whether you run your infrastructure in containers or monoliths, soketi is portable. There are multiple ways to [install](https://docs.soketi.app/getting-started/installation) and [configure](https://docs.soketi.app/getting-started/environment-variables) soketi, from single instances for development, to tens of active instances at scale with hundreds or thousands of active users.
 
+soketi runs on Node.js 22, 24, or 26. These are the versions that uWebSockets.js ships native binaries for.
+
 ### Pusher Protocol 📡
 
 soketi implements the [Pusher Protocol v7](https://pusher.com/docs/channels/library\_auth\_reference/pusher-websockets-protocol#version-7-2017-11). Your existing projects that connect to Pusher requires minimal code change to make it work with Soketi - you just add the host and port and swap the credentials.

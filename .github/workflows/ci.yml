@@ -22,8 +22,9 @@ jobs:
       fail-fast: false
 
       matrix:
+        # The full driver matrix runs on the newest LTS only.
         node:
-          - 16.x
+          - 26.x
         adapter:
           - local
           - redis
@@ -57,12 +58,27 @@ jobs:
             queue_driver: sync
             cache_driver: redis
 
+          # The other supported Node versions run the local drivers only (no external services).
+          # Their node value is not in the matrix, so GitHub adds them as new jobs.
+          - node: 22.x
+            adapter: local
+            app_manager: array
+            rate_limiter: local
+            queue_driver: sync
+            cache_driver: memory
+          - node: 24.x
+            adapter: local
+            app_manager: array
+            rate_limiter: local
+            queue_driver: sync
+            cache_driver: memory
+
     name: Node.js ${{ matrix.node }} (adapter:${{ matrix.adapter }} manager:${{ matrix.app_manager }} ratelimiter:${{ matrix.rate_limiter }} queue:${{ matrix.queue_driver }})
 
     steps:
       - uses: actions/checkout@v4.1.0
 
-      - uses: actions/setup-node@v3.8.1
+      - uses: actions/setup-node@v7
         name: Setup Node.js v${{ matrix.node }}
         with:
           node-version: ${{ matrix.node }}
@@ -111,8 +127,8 @@ jobs:
       - name: Setup Localstack
         if: "matrix.queue_driver == 'sqs'"
         run: |
-          docker-compose up -d localstack
-          docker-compose run initialize_sqs
+          docker compose up -d localstack
+          docker compose run initialize_sqs
 
       - name: Setup NATS
         if: "matrix.adapter == 'nats'"

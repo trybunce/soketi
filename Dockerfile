@@ -1,4 +1,4 @@
-ARG VERSION=lts
+ARG VERSION=26
 
 FROM --platform=$BUILDPLATFORM node:$VERSION-alpine as build
 
@@ -32,8 +32,8 @@ LABEL org.opencontainers.image.documentation="https://docs.soketi.app"
 LABEL org.opencontainers.image.vendor="Soketi"
 LABEL org.opencontainers.image.licenses="AGPL-3.0"
 
-RUN apk add --no-cache libc6-compat ; \
-    ln -s /lib/libc.musl-x86_64.so.1 /lib/ld-linux-x86-64.so.2
+# gcompat ships the glibc loader (x86_64 and aarch64) that the uWebSockets.js binaries need.
+RUN apk add --no-cache gcompat
 
 COPY --from=build /app /app
 

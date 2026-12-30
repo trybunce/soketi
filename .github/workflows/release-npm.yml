@@ -16,12 +16,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4.1.0
 
-      - uses: actions/setup-node@v3.8.1
-        name: Installing Node.js v16.x
+      - uses: actions/setup-node@v7
+        name: Installing Node.js v22.x
         with:
-          node-version: 16.x
+          node-version: 22.x
 
-      - uses: actions/cache@v3.3.2
+      - uses: actions/cache@v5
         name: Cache npm dependencies
         with:
           path: node_modules
