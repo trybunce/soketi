@@ -27,16 +27,14 @@ updates:
     groups:
       typescript:
         patterns:
-          - "@babel/*"
           - "@types/*"
           - "oxlint"
           - typescript
           - "@typescript*"
           - "ts*"
           - "*ts"
-          - "jest"
-          - "jest*"
-          - "*jest"
+          - "vitest"
+          - "@vitest/*"
         exclude-patterns:
           - "@types/pusher*"
       dev-utils:
@@ -62,10 +60,6 @@ updates:
         patterns:
           - "uWebSockets.js"
           - "pusher*"
-    ignore:
-      # TypeScript 7 has no JavaScript compiler API yet, and ts-jest needs it.
-      - dependency-name: "typescript"
-        versions: [">=7"]
     schedule:
       interval: weekly
     open-pull-requests-limit: 100

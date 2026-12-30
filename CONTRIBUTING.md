@@ -40,7 +40,9 @@ Before submitting a pull request:
 
 If the project maintainer has any additional requirements, you will find them listed here.
 
-- **Node.js 22, 24, or 26** - uWebSockets.js ships native binaries only for these versions. Other versions fail at startup.
+- **Node.js 22, 24, or 26** - uWebSockets.js ships native binaries only for these versions. Other versions fail at startup. The test runner (Vitest) needs Node.js 22.12 or later.
+
+- **Tests return a Promise** - Vitest has no `done` callback. Write `test('name', () => new Promise<void>(done => { ... }))` or use an `async` function.
 
 - **[PSR-2 Coding Standard](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md)** - The easiest way to apply the conventions is to install [PHP Code Sniffer](https://pear.php.net/package/PHP_CodeSniffer).
 

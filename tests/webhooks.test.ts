@@ -3,11 +3,9 @@ import { Server } from '../src/server';
 import { Utils } from './utils';
 import { createWebhookHmac } from "../src/webhook-sender";
 
-jest.retryTimes(parseInt(process.env.RETRY_TIMES || '1'));
-
 describe('webhooks test', () => {
     beforeEach(() => {
-        jest.resetModules();
+        vi.resetModules();
 
         return Utils.waitForPortsToFreeUp();
     });
@@ -16,7 +14,7 @@ describe('webhooks test', () => {
         return Utils.flushServers();
     });
 
-    Utils.shouldRun(Utils.appManagerIs('array'))('webhooks from client events', done => {
+    Utils.shouldRun(Utils.appManagerIs('array'))('webhooks from client events', () => new Promise<void>(done => {
         let webhooks = [{
             event_types: ['client_event'],
             url: 'http://127.0.0.1:3001/webhook',
@@ -75,9 +73,9 @@ describe('webhooks test', () => {
                 });
             });
         });
-    }, 60 * 1000);
+    }), 60 * 1000);
 
-    Utils.shouldRun(Utils.appManagerIs('array'))('webhooks from channel_occupied and channel_vacated', done => {
+    Utils.shouldRun(Utils.appManagerIs('array'))('webhooks from channel_occupied and channel_vacated', () => new Promise<void>(done => {
         let webhooks = [{
             event_types: ['channel_occupied', 'channel_vacated'],
             url: 'http://127.0.0.1:3001/webhook',
@@ -123,9 +121,9 @@ describe('webhooks test', () => {
                 });
             });
         });
-    }, 60 * 1000);
+    }), 60 * 1000);
 
-    Utils.shouldRun(Utils.appManagerIs('array'))('webhooks from member_added and member_removed', done => {
+    Utils.shouldRun(Utils.appManagerIs('array'))('webhooks from member_added and member_removed', () => new Promise<void>(done => {
         let webhooks = [{
             event_types: ['member_added', 'member_removed'],
             url: 'http://127.0.0.1:3001/webhook',
@@ -221,9 +219,9 @@ describe('webhooks test', () => {
                 });
             });
         });
-    }, 60 * 1000);
+    }), 60 * 1000);
 
-    Utils.shouldRun(Utils.appManagerIs('array'))('webhooks from member_added and member_removed alongside filtering', done => {
+    Utils.shouldRun(Utils.appManagerIs('array'))('webhooks from member_added and member_removed alongside filtering', () => new Promise<void>(done => {
         let channelName = `presence-${Utils.randomChannelName()}`;
 
         let webhooks = [
@@ -332,9 +330,9 @@ describe('webhooks test', () => {
                 });
             });
         });
-    }, 60 * 1000);
+    }), 60 * 1000);
 
-    Utils.shouldRun(Utils.appManagerIs('array'))('lambda webhooks', done => {
+    Utils.shouldRun(Utils.appManagerIs('array'))('lambda webhooks', () => new Promise<void>(done => {
         let webhooks = [{
             event_types: ['client_event'],
             lambda_function: 'some-lambda-function',
@@ -385,9 +383,9 @@ describe('webhooks test', () => {
                 });
             });
         });
-    }, 60 * 1000);
+    }), 60 * 1000);
 
-    Utils.shouldRun(Utils.appManagerIs('array'))('webhooks filtered by channel name', done => {
+    Utils.shouldRun(Utils.appManagerIs('array'))('webhooks filtered by channel name', () => new Promise<void>(done => {
         const sharedWebhookConfig = {
             event_types: ['channel_occupied'],
             url: 'http://127.0.0.1:3001/webhook',
@@ -465,9 +463,9 @@ describe('webhooks test', () => {
                 });
             });
         });
-    }, 60 * 1000);
+    }), 60 * 1000);
 
-    Utils.shouldRun(Utils.appManagerIs('array'))('webhooks can have custom headers', done => {
+    Utils.shouldRun(Utils.appManagerIs('array'))('webhooks can have custom headers', () => new Promise<void>(done => {
         const webhooks = [{
             event_types: ['channel_occupied'],
             url: 'http://127.0.0.1:3001/webhook',
@@ -506,9 +504,9 @@ describe('webhooks test', () => {
                 });
             });
         });
-    }, 60 * 1000);
+    }), 60 * 1000);
 
-    Utils.shouldRun(Utils.appManagerIs('array') && Utils.queueDriverIs('sqs'))('sqs batching', done => {
+    Utils.shouldRun(Utils.appManagerIs('array') && Utils.queueDriverIs('sqs'))('sqs batching', () => new Promise<void>(done => {
         let webhooks = [{
             event_types: ['client_event'],
             url: 'http://127.0.0.1:3001/webhook',
@@ -570,9 +568,9 @@ describe('webhooks test', () => {
                 });
             });
         });
-    }, 60 * 1000);
+    }), 60 * 1000);
 
-    Utils.shouldRun(Utils.appManagerIs('array'))('webhooks from cache_miss', done => {
+    Utils.shouldRun(Utils.appManagerIs('array'))('webhooks from cache_miss', () => new Promise<void>(done => {
         let webhooks = [{
             event_types: ['cache_miss'],
             url: 'http://127.0.0.1:3001/webhook',
@@ -610,5 +608,5 @@ describe('webhooks test', () => {
                 });
             });
         });
-    }, 20_000);
+    }), 20_000);
 });

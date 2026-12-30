@@ -304,7 +304,7 @@ export class Utils {
         return `channel-${Math.floor(Math.random() * 10000000)}`;
     }
 
-    static shouldRun(condition): jest.It {
+    static shouldRun(condition): typeof it {
         return condition ? it : it.skip;
     }
 }

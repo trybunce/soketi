@@ -15,7 +15,7 @@
     "removeComments": true,
     "typeRoots": ["node_modules/@types"],
     "lib": ["es2019", "dom"],
-    "types": ["jest", "node"],
+    "types": ["node"],
   },
   "include": ["./typings/**/*.ts", "./src/**/*.ts"],
   "exclude": ["**node_modules**", "node_modules"],

@@ -1,11 +1,9 @@
 import { Server } from './../src/server';
 import { Utils } from './utils';
 
-jest.retryTimes(parseInt(process.env.RETRY_TIMES || '1'));
-
 describe('private-encrypted channel test', () => {
     beforeEach(() => {
-        jest.resetModules();
+        vi.resetModules();
 
         return Utils.waitForPortsToFreeUp();
     });
@@ -14,7 +12,7 @@ describe('private-encrypted channel test', () => {
         return Utils.flushServers();
     });
 
-    test('connects to private-encrypted channel', done => {
+    test('connects to private-encrypted channel', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let client = Utils.newClientForEncryptedPrivateChannel();
             let backend = Utils.newBackend();
@@ -37,9 +35,9 @@ describe('private-encrypted channel test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('cannot connect to private-encrypted channel with wrong authentication', done => {
+    test('cannot connect to private-encrypted channel with wrong authentication', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let client = Utils.newClientForEncryptedPrivateChannel({
                 authorizer: (channel, options) => ({
@@ -68,9 +66,9 @@ describe('private-encrypted channel test', () => {
                 client.subscribe(channelName);
             });
         });
-    });
+    }));
 
-    test('connects and disconnects to private-encrypted channel and does not leak memory', done => {
+    test('connects and disconnects to private-encrypted channel and does not leak memory', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let client = Utils.newClientForEncryptedPrivateChannel();
             let backend = Utils.newBackend();
@@ -112,9 +110,9 @@ describe('private-encrypted channel test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('sudden close connection in private-encrypted channel and does not leak memory', done => {
+    test('sudden close connection in private-encrypted channel and does not leak memory', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let client = Utils.newClientForEncryptedPrivateChannel();
             let backend = Utils.newBackend();
@@ -143,9 +141,9 @@ describe('private-encrypted channel test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('cached private-encrypted channels work', done => {
+    test('cached private-encrypted channels work', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let client1 = Utils.newClientForEncryptedPrivateChannel();
             let backend = Utils.newBackend();
@@ -184,5 +182,5 @@ describe('private-encrypted channel test', () => {
                 });
             });
         });
-    });
+    }));
 });

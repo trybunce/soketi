@@ -1,11 +1,9 @@
 import { Server } from './../src/server';
 import { Utils } from './utils';
 
-jest.retryTimes(parseInt(process.env.RETRY_TIMES || '1'));
-
 describe('presence channel test', () => {
     beforeEach(() => {
-        jest.resetModules();
+        vi.resetModules();
 
         return Utils.waitForPortsToFreeUp();
     });
@@ -14,7 +12,7 @@ describe('presence channel test', () => {
         return Utils.flushServers();
     });
 
-    test('connects to presence channel', done => {
+    test('connects to presence channel', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let user = {
                 user_id: 1,
@@ -50,9 +48,9 @@ describe('presence channel test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('handles joins and leaves', done => {
+    test('handles joins and leaves', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let john = {
                 user_id: 1,
@@ -111,9 +109,9 @@ describe('presence channel test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('cannot connect to presence channel with wrong authentication', done => {
+    test('cannot connect to presence channel with wrong authentication', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let user = {
                 user_id: 1,
@@ -149,9 +147,9 @@ describe('presence channel test', () => {
                 client.subscribe(channelName);
             });
         });
-    });
+    }));
 
-    test('connects and disconnects to presence channel and does not leak memory', done => {
+    test('connects and disconnects to presence channel and does not leak memory', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let user = {
                 user_id: 1,
@@ -200,9 +198,9 @@ describe('presence channel test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('sudden close connection in presence channel and does not leak memory', done => {
+    test('sudden close connection in presence channel and does not leak memory', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let user = {
                 user_id: 1,
@@ -239,9 +237,9 @@ describe('presence channel test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('connecting to the channel twice with same user does not trigger member_added twice', done => {
+    test('connecting to the channel twice with same user does not trigger member_added twice', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let john = {
                 user_id: 1,
@@ -306,9 +304,9 @@ describe('presence channel test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('cached presence channels work', done => {
+    test('cached presence channels work', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let john = {
                 user_id: 1,
@@ -362,9 +360,9 @@ describe('presence channel test', () => {
                 });
             });
         });
-    });
+    }));
 
-    Utils.shouldRun(Utils.appManagerIs('array'))('user authentication works if conn immediately joins a presence channel', (done) => {
+    Utils.shouldRun(Utils.appManagerIs('array'))('user authentication works if conn immediately joins a presence channel', () => new Promise<void>((done) => {
         Utils.newServer({ 'appManager.array.apps.0.enableUserAuthentication': true, 'userAuthenticationTimeout': 5_000 }, (server: Server) => {
             let user = {
                 user_id: 1,
@@ -389,5 +387,5 @@ describe('presence channel test', () => {
                 });
             });
         });
-    });
+    }));
 });

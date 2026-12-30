@@ -2,11 +2,9 @@ import axios from 'axios';
 import { Server } from './../src/server';
 import { Utils } from './utils';
 
-jest.retryTimes(parseInt(process.env.RETRY_TIMES || '1'));
-
 describe('http api test', () => {
     beforeEach(() => {
-        jest.resetModules();
+        vi.resetModules();
 
         return Utils.waitForPortsToFreeUp();
     });
@@ -15,7 +13,7 @@ describe('http api test', () => {
         return Utils.flushServers();
     });
 
-    test('health checks', done => {
+    test('health checks', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             axios.get('http://127.0.0.1:6001').then(res => {
                 done();
@@ -23,9 +21,9 @@ describe('http api test', () => {
                 throw new Error('Healthchecks failed');
             });
         });
-    });
+    }));
 
-    test('usage endpoint', done => {
+    test('usage endpoint', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             axios.get('http://127.0.0.1:9601/usage').then(res => {
                 done();
@@ -33,9 +31,9 @@ describe('http api test', () => {
                 throw new Error('Usage endpoint failed');
             });
         });
-    });
+    }));
 
-    test('get api channels', done => {
+    test('get api channels', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let client1 = Utils.newClient();
             let backend = Utils.newBackend();
@@ -80,9 +78,9 @@ describe('http api test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('get api channel', done => {
+    test('get api channel', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let client1 = Utils.newClient();
             let backend = Utils.newBackend();
@@ -126,9 +124,9 @@ describe('http api test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('get api presence channel', done => {
+    test('get api presence channel', () => new Promise<void>(done => {
         let user1 = {
             user_id: 1,
             user_info: {
@@ -190,9 +188,9 @@ describe('http api test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('get api presence users', done => {
+    test('get api presence users', () => new Promise<void>(done => {
         let user1 = {
             user_id: 1,
             user_info: {
@@ -249,9 +247,9 @@ describe('http api test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('presence channel users should count only once for same-user multiple connections', done => {
+    test('presence channel users should count only once for same-user multiple connections', () => new Promise<void>(done => {
         let user = {
             user_id: 1,
             user_info: {
@@ -300,9 +298,9 @@ describe('http api test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('sends batch events', done => {
+    test('sends batch events', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let client = Utils.newClient();
             let backend = Utils.newBackend();
@@ -335,9 +333,9 @@ describe('http api test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('passing an inexistent app id will return 404', done => {
+    test('passing an inexistent app id will return 404', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let backend = Utils.newBackend('inexistent-app-id');
 
@@ -347,9 +345,9 @@ describe('http api test', () => {
                 done();
             });
         });
-    });
+    }));
 
-    test('a non-presence channel cannot read users', done => {
+    test('a non-presence channel cannot read users', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let client = Utils.newClient();
             let channelName = Utils.randomChannelName();
@@ -368,9 +366,9 @@ describe('http api test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('throw error when credentials dont match', done => {
+    test('throw error when credentials dont match', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let client = Utils.newClient();
             let channelName = Utils.randomChannelName();
@@ -411,9 +409,9 @@ describe('http api test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('should check for eventLimits.maxChannelsAtOnce', done => {
+    test('should check for eventLimits.maxChannelsAtOnce', () => new Promise<void>(done => {
         Utils.newServer({ 'eventLimits.maxChannelsAtOnce': 1 }, (server: Server) => {
             let backend = Utils.newBackend();
 
@@ -428,9 +426,9 @@ describe('http api test', () => {
                     throw new Error(error);
                 });
         });
-    });
+    }));
 
-    test('should check for eventLimits.maxNameLength', done => {
+    test('should check for eventLimits.maxNameLength', () => new Promise<void>(done => {
         Utils.newServer({ 'eventLimits.maxNameLength': 7 }, (server: Server) => {
             let backend = Utils.newBackend();
 
@@ -445,9 +443,9 @@ describe('http api test', () => {
                     throw new Error(error);
                 });
         });
-    });
+    }));
 
-    test('should check for eventLimits.maxPayloadInKb', done => {
+    test('should check for eventLimits.maxPayloadInKb', () => new Promise<void>(done => {
         Utils.newServer({ 'eventLimits.maxPayloadInKb': 1/1024 }, (server: Server) => {
             let backend = Utils.newBackend();
 
@@ -462,9 +460,9 @@ describe('http api test', () => {
                     throw new Error(error);
                 });
         });
-    });
+    }));
 
-    test('should check for httpApi.requestLimitInMb', done => {
+    test('should check for httpApi.requestLimitInMb', () => new Promise<void>(done => {
         Utils.newServer({ 'httpApi.requestLimitInMb': 1/1024/1024 }, (server: Server) => {
             let backend = Utils.newBackend();
 
@@ -480,9 +478,9 @@ describe('http api test', () => {
                     }
                 });
         });
-    });
+    }));
 
-    test('non existent route must return 404', done => {
+    test('non existent route must return 404', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             axios.get('http://127.0.0.1:6001/favicon.ico').then(res => {
                 throw new Error('Status must be 404');
@@ -494,9 +492,9 @@ describe('http api test', () => {
                 done();
             });
         });
-    });
+    }));
 
-    test('check server can handle a numeric app id', done => {
+    test('check server can handle a numeric app id', () => new Promise<void>(done => {
         Utils.newServer({
             'appManager.array.apps.0.id': 40000
         }, (server: Server) => {
@@ -527,9 +525,9 @@ describe('http api test', () => {
                 });
             });
         });
-    });
+    }));
 
-    Utils.shouldRun(Utils.appManagerIs('array'))('signin after connection with termination call', done => {
+    Utils.shouldRun(Utils.appManagerIs('array'))('signin after connection with termination call', () => new Promise<void>(done => {
         Utils.newServer({ 'appManager.array.apps.0.enableUserAuthentication': true, 'userAuthenticationTimeout': 5_000 }, (server: Server) => {
             let client = Utils.newClientForPrivateChannel({}, 6001, 'app-key', { id: 1 });
             let backend = Utils.newBackend();
@@ -549,9 +547,9 @@ describe('http api test', () => {
                 client.signin();
             });
         });
-    });
+    }));
 
-    Utils.shouldRun(Utils.appManagerIs('array'))('broadcast to user', done => {
+    Utils.shouldRun(Utils.appManagerIs('array'))('broadcast to user', () => new Promise<void>(done => {
         Utils.newServer({ 'appManager.array.apps.0.enableUserAuthentication': true, 'userAuthenticationTimeout': 5_000 }, (server: Server) => {
             let client = Utils.newClientForPrivateChannel({}, 6001, 'app-key', { id: 1 });
             let backend = Utils.newBackend();
@@ -571,9 +569,9 @@ describe('http api test', () => {
                 client.signin();
             });
         });
-    });
+    }));
 
-    test('get api presence channel with filter_by_prefix', done => {
+    test('get api presence channel with filter_by_prefix', () => new Promise<void>(done => {
         let user1 = {
             user_id: 1,
             user_info: {
@@ -612,5 +610,5 @@ describe('http api test', () => {
                 });
             });
         });
-    });
+    }));
 });

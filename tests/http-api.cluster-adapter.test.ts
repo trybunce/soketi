@@ -1,11 +1,9 @@
 import { Server } from './../src/server';
 import { Utils } from './utils';
 
-jest.retryTimes(parseInt(process.env.RETRY_TIMES || '1'));
-
 describe('http api test for cluster adapter', () => {
     beforeEach(() => {
-        jest.resetModules();
+        vi.resetModules();
 
         return Utils.waitForPortsToFreeUp();
     });
@@ -14,7 +12,7 @@ describe('http api test for cluster adapter', () => {
         return Utils.flushServers();
     });
 
-    Utils.shouldRun(Utils.adapterIs('cluster'))('get api channels with cluster adapter', done => {
+    Utils.shouldRun(Utils.adapterIs('cluster'))('get api channels with cluster adapter', () => new Promise<void>(done => {
         Utils.newServer({ port: 6001 }, (server1: Server) => {
             Utils.newClonedServer(server1, { port: 6002 }, (server2: Server) => {
                 let client1 = Utils.newClient();
@@ -62,9 +60,9 @@ describe('http api test for cluster adapter', () => {
                 });
             });
         });
-    });
+    }));
 
-    Utils.shouldRun(Utils.adapterIs('cluster'))('get api channel with cluster adapter', done => {
+    Utils.shouldRun(Utils.adapterIs('cluster'))('get api channel with cluster adapter', () => new Promise<void>(done => {
         Utils.newServer({ port: 6001 }, (server1: Server) => {
             Utils.newClonedServer(server1, { port: 6002 }, (server2: Server) => {
                 let client1 = Utils.newClient();
@@ -110,9 +108,9 @@ describe('http api test for cluster adapter', () => {
                 });
             });
         });
-    });
+    }));
 
-    Utils.shouldRun(Utils.adapterIs('cluster'))('get api presence channel with cluster adapter', done => {
+    Utils.shouldRun(Utils.adapterIs('cluster'))('get api presence channel with cluster adapter', () => new Promise<void>(done => {
         let user1 = {
             user_id: 1,
             user_info: {
@@ -176,9 +174,9 @@ describe('http api test for cluster adapter', () => {
                 });
             });
         });
-    });
+    }));
 
-    Utils.shouldRun(Utils.adapterIs('cluster'))('get api presence users with cluster adapter', done => {
+    Utils.shouldRun(Utils.adapterIs('cluster'))('get api presence users with cluster adapter', () => new Promise<void>(done => {
         let user1 = {
             user_id: 1,
             user_info: {
@@ -237,9 +235,9 @@ describe('http api test for cluster adapter', () => {
                 });
             });
         });
-    });
+    }));
 
-    Utils.shouldRun(Utils.adapterIs('cluster'))('presence channel users should count only once for same-user multiple connections with cluster adapter', done => {
+    Utils.shouldRun(Utils.adapterIs('cluster'))('presence channel users should count only once for same-user multiple connections with cluster adapter', () => new Promise<void>(done => {
         let user = {
             user_id: 1,
             user_info: {
@@ -290,9 +288,9 @@ describe('http api test for cluster adapter', () => {
                 });
             });
         });
-    });
+    }));
 
-    Utils.shouldRun(Utils.adapterIs('cluster') && Utils.appManagerIs('array'))('signin after connection with termination call for cluster', done => {
+    Utils.shouldRun(Utils.adapterIs('cluster') && Utils.appManagerIs('array'))('signin after connection with termination call for cluster', () => new Promise<void>(done => {
         Utils.newServer({ 'appManager.array.apps.0.enableUserAuthentication': true, 'userAuthenticationTimeout': 5_000 }, (server1: Server) => {
             Utils.newClonedServer(server1, { port: 6002, 'appManager.array.apps.0.enableUserAuthentication': true, 'userAuthenticationTimeout': 5_000 }, (server2: Server) => {
                 let client1 = Utils.newClientForPrivateChannel({}, 6001, 'app-key', { id: 1 });
@@ -326,9 +324,9 @@ describe('http api test for cluster adapter', () => {
                 });
             });
         });
-    });
+    }));
 
-    Utils.shouldRun(Utils.adapterIs('cluster') && Utils.appManagerIs('array'))('broadcast to user for cluster', done => {
+    Utils.shouldRun(Utils.adapterIs('cluster') && Utils.appManagerIs('array'))('broadcast to user for cluster', () => new Promise<void>(done => {
         Utils.newServer({ 'appManager.array.apps.0.enableUserAuthentication': true, 'userAuthenticationTimeout': 5_000 }, (server1: Server) => {
             Utils.newClonedServer(server1, { 'port': 6002, 'appManager.array.apps.0.enableUserAuthentication': true, 'userAuthenticationTimeout': 5_000 }, (server2: Server) => {
                 let client1 = Utils.newClientForPrivateChannel({}, 6001, 'app-key', { id: 1 });
@@ -362,5 +360,5 @@ describe('http api test for cluster adapter', () => {
                 });
             });
         });
-    });
+    }));
 });

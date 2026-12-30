@@ -3,7 +3,7 @@ import { Utils } from './utils';
 
 describe('public channel test', () => {
     beforeEach(() => {
-        jest.resetModules();
+        vi.resetModules();
 
         return Utils.waitForPortsToFreeUp();
     });
@@ -12,7 +12,7 @@ describe('public channel test', () => {
         return Utils.flushServers();
     });
 
-    test('connects to public channel', done => {
+    test('connects to public channel', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let client = Utils.newClient();
             let backend = Utils.newBackend();
@@ -36,9 +36,9 @@ describe('public channel test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('connects and disconnected to public channel does not leak memory', done => {
+    test('connects and disconnected to public channel does not leak memory', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let client = Utils.newClient();
             let backend = Utils.newBackend();
@@ -80,9 +80,9 @@ describe('public channel test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('sudden close connection in public channel does not leak memory', done => {
+    test('sudden close connection in public channel does not leak memory', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let client = Utils.newClient();
             let backend = Utils.newBackend();
@@ -111,9 +111,9 @@ describe('public channel test', () => {
                 });
             });
         });
-    });
+    }));
 
-    test('cached public channels work', done => {
+    test('cached public channels work', () => new Promise<void>(done => {
         Utils.newServer({}, (server: Server) => {
             let client1 = Utils.newClient();
             let backend = Utils.newBackend();
@@ -152,5 +152,5 @@ describe('public channel test', () => {
                 });
             });
         });
-    });
+    }));
 });

@@ -3,7 +3,7 @@
   "plugins": ["eslint", "typescript", "oxc"],
   "env": {
     "browser": true,
-    "jest": true,
+    "vitest": true,
     "node": true
   },
   "categories": {
